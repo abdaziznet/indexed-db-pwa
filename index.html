@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndexedDB Presentation & Demo</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+
+<body>
+    <div class="container">
+        <!-- Slide 1: Title -->
+        <div class="slide">
+            <h1>🗄️ IndexedDB</h1>
+            <h2>Client-Side Storage untuk Web Modern</h2>
+            <p style="font-size: 1.2em; margin-top: 20px; color: #666;">
+                Presentasi & Demo Interaktif
+            </p>
+            <div class="stats" style="margin-top: 40px;">
+                <div class="stat-card">
+                    <div>🚀 Performance</div>
+                    <div class="stat-number">High</div>
+                </div>
+                <div class="stat-card">
+                    <div>💾 Storage</div>
+                    <div class="stat-number">~50MB+</div>
+                </div>
+                <div class="stat-card">
+                    <div>🔍 Query</div>
+                    <div class="stat-number">Fast</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Why IndexedDB? -->
+        <div class="slide">
+            <h2>❓ Mengapa Harus IndexedDB?</h2>
+
+            <h3>Problem Statement:</h3>
+            <div
+                style="background: #fff3cd; padding: 20px; border-radius: 10px; border-left: 4px solid #ffc107; margin: 20px 0;">
+                <p style="font-size: 1.1em; margin-bottom: 15px;"><strong>Scenario Real-World:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>📱 <strong>PWA & Offline Apps:</strong> User membuka aplikasi tanpa internet, data harus tetap
+                        tersedia</li>
+                    <li>📝 <strong>Form Panjang:</strong> User mengisi form 30 menit, browser crash → data hilang!</li>
+                    <li>📊 <strong>Dashboard & Analytics:</strong> Perlu cache data kompleks untuk fast loading</li>
+                    <li>🎮 <strong>Real-time Apps:</strong> Game, chat apps perlu sync data lokal dengan cepat</li>
+                    <li>📷 <strong>Media Apps:</strong> Perlu simpan gambar, video, files di client-side</li>
+                </ul>
+            </div>
+
+            <h3>Masalah dengan LocalStorage:</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
+                <div style="background: #f8d7da; padding: 15px; border-radius: 8px; border-left: 4px solid #dc3545;">
+                    <strong>❌ LocalStorage Problems</strong>
+                    <ul style="margin-top: 10px; font-size: 0.9em;">
+                        <li>Limit hanya 5-10MB</li>
+                        <li>String only (harus JSON.parse terus)</li>
+                        <li>Synchronous (blocking UI)</li>
+                        <li>Tidak ada indexing</li>
+                        <li>Slow untuk data besar</li>
+                    </ul>
+                </div>
+                <div style="background: #d4edda; padding: 15px; border-radius: 8px; border-left: 4px solid #28a745;">
+                    <strong>✅ IndexedDB Solutions</strong>
+                    <ul style="margin-top: 10px; font-size: 0.9em;">
+                        <li>Storage hingga GB (tergantung disk)</li>
+                        <li>Store complex objects, Blobs, Files</li>
+                        <li>Asynchronous (non-blocking)</li>
+                        <li>Fast queries dengan indexing</li>
+                        <li>Transaction support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Use Case di Production:</h3>
+            <div class="stats">
+                <div class="stat-card" style="text-align: left;">
+                    <strong>📧 Gmail Offline</strong>
+                    <p style="font-size: 0.85em; margin-top: 10px;">Cache emails untuk offline reading</p>
+                </div>
+                <div class="stat-card" style="text-align: left;">
+                    <strong>📝 Google Docs</strong>
+                    <p style="font-size: 0.85em; margin-top: 10px;">Auto-save & offline editing</p>
+                </div>
+                <div class="stat-card" style="text-align: left;">
+                    <strong>🎵 Spotify Web</strong>
+                    <p style="font-size: 0.85em; margin-top: 10px;">Cache music metadata</p>
+                </div>
+                <div class="stat-card" style="text-align: left;">
+                    <strong>💬 WhatsApp Web</strong>
+                    <p style="font-size: 0.85em; margin-top: 10px;">Store chat history locally</p>
+                </div>
+            </div>
+
+            <div style="background: #d1ecf1; padding: 20px; border-radius: 10px; margin-top: 20px; text-align: center;">
+                <h3 style="color: #0c5460; margin-bottom: 10px;">💡 Bottom Line</h3>
+                <p style="font-size: 1.1em; color: #0c5460;">
+                    <strong>IndexedDB = Production-ready client-side database untuk web apps modern yang membutuhkan
+                        performance, reliability, dan offline capability!</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Apa itu IndexedDB -->
+        <div class="slide">
+            <h2>Apa itu IndexedDB?</h2>
+            <p>IndexedDB adalah <span class="highlight">low-level API</span> untuk penyimpanan data terstruktur di
+                browser dalam jumlah besar.</p>
+
+            <h3>Key Features:</h3>
+            <ul>
+                <li><strong>NoSQL Database:</strong> Menyimpan objek JavaScript secara langsung</li>
+                <li><strong>Asynchronous:</strong> Tidak blocking UI thread</li>
+                <li><strong>Transactional:</strong> Menjamin konsistensi data</li>
+                <li><strong>Large Storage:</strong> Bisa menyimpan hingga ratusan MB (tergantung browser)</li>
+                <li><strong>Indexed Queries:</strong> Query cepat dengan index</li>
+                <li><strong>Offline Support:</strong> Data tetap tersedia tanpa koneksi internet</li>
+            </ul>
+        </div>
+
+        <!-- Slide 2.5: Storage Limits per Browser -->
+        <div class="slide">
+            <h2>Storage Limits per Browser 💾</h2>
+            <p>Kapasitas penyimpanan IndexedDB berbeda-beda di setiap browser:</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Browser</th>
+                        <th>Storage Limit</th>
+                        <th>Detail</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Chrome / Edge</strong></td>
+                        <td>🚀 Up to 80% disk space</td>
+                        <td>
+                            • Total: Max 80% dari free disk space<br>
+                            • Per Origin: Max 60% dari total quota<br>
+                            • Contoh: 100GB disk → 80GB total → 48GB per domain
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Firefox</strong></td>
+                        <td>📦 Up to 50% disk space</td>
+                        <td>
+                            • Global Limit: 50% dari free disk space<br>
+                            • Group Limit: 10% dari free disk space<br>
+                            • Max per origin: 2GB (hard limit)<br>
+                            • Min per origin: 10MB
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Safari (Desktop)</strong></td>
+                        <td>💾 Up to 1GB per origin</td>
+                        <td>
+                            • Limit: ~1GB per domain<br>
+                            • Warning: Safari agresif menghapus data<br>
+                            • Private mode: Sangat terbatas atau 0
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Safari (iOS/Mobile)</strong></td>
+                        <td>⚠️ ~50MB (Cache Storage)</td>
+                        <td>
+                            • Cache Storage limit: 50MB<br>
+                            • IndexedDB: Lebih dinamis, tergantung disk<br>
+                            • Auto-eviction: Hapus data unused dalam 7 hari
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Opera</strong></td>
+                        <td>🎭 Similar to Chrome</td>
+                        <td>
+                            • Menggunakan Chromium engine<br>
+                            • Limit sama dengan Chrome
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- <h3 style="margin-top: 30px;">💡 Tips Penting:</h3>
+            <ul>
+                <li>Gunakan <code>navigator.storage.estimate()</code> untuk check quota & usage</li>
+                <li>Request <code>navigator.storage.persist()</code> untuk persistent storage</li>
+                <li>Selalu handle <code>QuotaExceededError</code> exception</li>
+                <li>Safari paling strict - test thoroughly di Safari!</li>
+            </ul> -->
+
+            <div class="demo-section">
+                <h3>Check Storage Quota (Coba sekarang!)</h3>
+                <button onclick="checkStorageQuota()" style="width: 100%;">Check My Storage Quota</button>
+                <div id="quotaOutput" class="output" style="margin-top: 15px;"></div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Perbandingan Storage -->
+        <div class="slide">
+            <h2>IndexedDB vs Storage Lainnya</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>LocalStorage</th>
+                        <th>SessionStorage</th>
+                        <th>IndexedDB</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kapasitas</td>
+                        <td>~5-10 MB</td>
+                        <td>~5-10 MB</td>
+                        <td>~50 MB - Ratusan MB</td>
+                    </tr>
+                    <tr>
+                        <td>Data Type</td>
+                        <td>String only</td>
+                        <td>String only</td>
+                        <td>Objects, Blobs, Files</td>
+                    </tr>
+                    <tr>
+                        <td>Async</td>
+                        <td>❌ Synchronous</td>
+                        <td>❌ Synchronous</td>
+                        <td>✅ Asynchronous</td>
+                    </tr>
+                    <tr>
+                        <td>Indexing</td>
+                        <td>❌</td>
+                        <td>❌</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td>Transactions</td>
+                        <td>❌</td>
+                        <td>❌</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td>Query Performance</td>
+                        <td>Slow</td>
+                        <td>Slow</td>
+                        <td>Fast</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 4: Kapan Menggunakan IndexedDB -->
+        <div class="slide">
+            <h2>Kapan Menggunakan IndexedDB?</h2>
+
+            <h3>✅ Gunakan IndexedDB untuk:</h3>
+            <ul>
+                <li>Progressive Web Apps (PWA) yang butuh offline functionality</li>
+                <li>Aplikasi dengan data kompleks dan relasional</li>
+                <li>Caching asset besar (gambar, video, dokumen)</li>
+                <li>Aplikasi real-time yang perlu sync data</li>
+                <li>Form drafts dan autosave functionality</li>
+                <li>User preferences dan settings kompleks</li>
+            </ul>
+
+            <h3>❌ Jangan gunakan IndexedDB untuk:</h3>
+            <ul>
+                <li>Simple key-value storage (gunakan LocalStorage)</li>
+                <li>Data yang perlu shared antar domain</li>
+                <li>Data sensitif tanpa enkripsi (IndexedDB tidak encrypted by default)</li>
+                <li>Server-side storage (IndexedDB hanya client-side)</li>
+            </ul>
+        </div>
+
+        <!-- Demo 1: Todo App -->
+        <div class="slide">
+            <h2>Demo 1: Todo App 📝</h2>
+            <p>Use case: Task management dengan persistent storage</p>
+
+            <div class="demo-section">
+                <h3>Add Todo</h3>
+                <div class="demo-controls">
+                    <input type="text" id="todoText" placeholder="Enter todo task...">
+                    <select id="todoPriority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <button onclick="addTodo()">Add Todo</button>
+                    <button onclick="loadTodos()" style="background: #28a745;">Refresh List</button>
+                    <button onclick="clearTodos()" style="background: #dc3545;">Clear All</button>
+                </div>
+                <div id="todoOutput" class="output"></div>
+            </div>
+        </div>
+
+        <!-- Demo 2: User Profiles -->
+        <div class="slide">
+            <h2>Demo 2: User Profile Manager 👤</h2>
+            <p>Use case: Menyimpan dan query user data dengan indexing</p>
+
+            <div class="demo-section">
+                <h3>Add User Profile</h3>
+                <div class="demo-controls">
+                    <input type="text" id="userName" placeholder="Name">
+                    <input type="email" id="userEmail" placeholder="Email">
+                    <input type="number" id="userAge" placeholder="Age">
+                    <input type="text" id="userCity" placeholder="City">
+                    <button onclick="addUser()">Add User</button>
+                </div>
+
+                <h3>Search Users</h3>
+                <div class="demo-controls">
+                    <input type="text" id="searchEmail" placeholder="Search by email...">
+                    <button onclick="searchByEmail()">Search</button>
+                    <button onclick="loadUsers()" style="background: #28a745;">Show All Users</button>
+                    <button onclick="clearUsers()" style="background: #dc3545;">Clear All</button>
+                </div>
+                <div id="userOutput" class="output"></div>
+            </div>
+        </div>
+
+        <!-- Demo 3: Form Draft -->
+        <div class="slide">
+            <h2>Demo 3: Form Draft Auto-Save 📋</h2>
+            <p>Use case: Auto-save form data untuk mencegah kehilangan data</p>
+
+            <div class="demo-section">
+                <h3>Application Form (Auto-saves every 2 seconds)</h3>
+                <div class="demo-controls" style="flex-direction: column;">
+                    <input type="text" id="formName" placeholder="Full Name">
+                    <input type="email" id="formEmail" placeholder="Email">
+                    <textarea id="formMessage" rows="4" placeholder="Your message..."></textarea>
+                    <div style="display: flex; gap: 15px; width: 100%;">
+                        <button onclick="saveDraft()">Save Draft Now</button>
+                        <button onclick="loadDraft()" style="background: #28a745;">Load Draft</button>
+                        <button onclick="clearDraft()" style="background: #dc3545;">Clear Draft</button>
+                    </div>
+                </div>
+                <div id="draftOutput" class="output"></div>
+            </div>
+        </div>
+
+        <!-- Demo 4: File Upload -->
+        <div class="slide">
+            <h2>Demo 4: File Upload & Blob Storage 📂</h2>
+            <p>Use case: Menyimpan file/gambar binary langsung di browser via Blob</p>
+
+            <div class="demo-section">
+                <h3>Upload File</h3>
+                <div id="fileOutputMsg"></div>
+                <div class="demo-controls">
+                    <input type="file" id="fileInput">
+                    <button onclick="saveFile()">Upload to DB</button>
+                    <button onclick="loadFiles()" style="background: #28a745;">Refresh Files</button>
+                    <button onclick="clearFiles()" style="background: #dc3545;">Clear All</button>
+                </div>
+                <div id="fileOutput" class="output"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; background: #f8f9fa;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Best Practices -->
+        <div class="slide">
+            <h2>Best Practices & Tips 💡</h2>
+
+            <h3>Performance:</h3>
+            <ul>
+                <li>Gunakan <code>index</code> untuk query yang sering dipakai</li>
+                <li>Batch operations dalam satu transaction</li>
+                <li>Gunakan <code>cursor</code> untuk iterate large datasets</li>
+                <li>Cleanup old data secara periodic</li>
+            </ul>
+
+            <h3>Error Handling:</h3>
+            <ul>
+                <li>Selalu handle <code>onerror</code> dan <code>onblocked</code> events</li>
+                <li>Implement fallback untuk browser yang tidak support</li>
+                <li>Log errors untuk debugging</li>
+            </ul>
+
+            <h3>Security:</h3>
+            <ul>
+                <li>Jangan simpan sensitive data tanpa enkripsi</li>
+                <li>Validate dan sanitize data sebelum disimpan</li>
+                <li>IndexedDB terisolasi per origin (same-origin policy)</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Resources -->
+        <div class="slide">
+            <h2>Resources & Learning 📚</h2>
+            <ul>
+                <li><strong>MDN Web Docs:</strong> Dokumentasi lengkap IndexedDB API</li>
+                <li><strong>Jake Archibald's IDB:</strong> Promise-based wrapper library</li>
+                <li><strong>Dexie.js:</strong> Minimalistic wrapper untuk IndexedDB</li>
+                <li><strong>PouchDB:</strong> Database yang sync dengan CouchDB</li>
+            </ul>
+
+            <h3>Browser Support:</h3>
+            <p>✅ Chrome, Firefox, Safari, Edge - Semua modern browser support IndexedDB!</p>
+
+            <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px; text-align: center;">
+                <h3>Thank You! 🙏</h3>
+                <p>Questions?</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed: ', error);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
